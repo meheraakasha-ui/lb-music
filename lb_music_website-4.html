@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091b">
+<title>LB MUSIC — Your Music. Your World.</title>
+<style>
+:root{--bg:#0b0711;--panel:#171020;--panel2:#21152f;--purple:#a855f7;--pink:#d946ef;--muted:#b8a9c8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#32134c 0,transparent 35%),var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,5vw,64px);border-bottom:1px solid #ffffff16;position:sticky;top:0;background:#0b0711eF;backdrop-filter:blur(14px);z-index:5}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:25px}.logo span{color:#c084fc}
+nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:white}
+button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(120deg,var(--purple),var(--pink));color:white;font-weight:750;cursor:pointer}
+.ghost{background:#ffffff10;border:1px solid #ffffff25}.wrap{max-width:1150px;margin:auto;padding:0 22px}
+.hero{padding:70px 0 44px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.eyebrow{color:#d8b4fe;font-weight:800;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:15px 0}.hero h1 em{font-style:normal;color:#c084fc}.hero p{color:var(--muted);max-width:520px;line-height:1.7}
+.hero-art{min-height:270px;border-radius:28px;background:linear-gradient(140deg,#542080,#1c1030 60%,#10091b);border:1px solid #ffffff22;display:grid;place-items:center;box-shadow:0 25px 80px #8b2be744}
+.disc{width:190px;height:190px;border-radius:50%;background:repeating-radial-gradient(circle,#21152f 0 5px,#38204b 6px 8px);display:grid;place-items:center;box-shadow:0 0 45px #d946ef66;animation:spin 18s linear infinite}
+.disc:after{content:"LB";font-size:44px;font-weight:950;color:#e9d5ff;background:#120b1c;border:9px solid #7e22ce;width:68px;height:68px;border-radius:50%;display:grid;place-items:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.section{padding:28px 0 46px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.section h2{font-size:26px;margin:0}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.song{background:linear-gradient(145deg,#21152f,#130d1c);border:1px solid #ffffff16;border-radius:18px;padding:15px}
+.cover{height:150px;border-radius:13px;background:linear-gradient(135deg,#7e22ce,#241037 65%,#090611);display:grid;place-items:center;font-size:42px;margin-bottom:13px}
+.song h3{margin:4px 0}.song small{color:var(--muted)}.song-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#22c55e22;color:#86efac}.premium{background:#a855f733;color:#e9d5ff}
+.player{position:sticky;bottom:0;background:#160e20ed;border-top:1px solid #ffffff20;padding:12px 22px;backdrop-filter:blur(14px);z-index:4}
+.player-inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px}.play{width:42px;height:42px;border-radius:50%;padding:0}.track{min-width:120px}.track strong{display:block}.track small{color:var(--muted)}input[type=range]{flex:1;accent-color:#c084fc}
+.pricing{background:linear-gradient(145deg,#2b1640,#171020);border:1px solid #a855f766;border-radius:22px;padding:25px;max-width:520px}.price{font-size:42px;font-weight:900}.price span{font-size:15px;color:var(--muted);font-weight:500}
+footer{padding:30px 0 95px;color:var(--muted);border-top:1px solid #ffffff12;font-size:13px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:10;padding:20px}.modal.open{display:grid}.dialog{width:min(420px,100%);background:#1a1125;border:1px solid #ffffff22;border-radius:20px;padding:24px}.dialog input{width:100%;padding:12px;margin:7px 0 13px;border-radius:10px;background:#0e0915;border:1px solid #ffffff25;color:white}.dialog h2{margin-top:0}.close{float:right;background:#ffffff12}
+@media(max-width:750px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{min-height:210px}.cards{grid-template-columns:1fr 1fr}.cover{height:120px}.player-inner{gap:9px}.track{min-width:85px;font-size:13px}}
+@media(max-width:440px){.cards{grid-template-columns:1fr}.song{display:grid;grid-template-columns:95px 1fr;gap:12px}.cover{height:95px;margin:0;grid-row:span 2}.song-row{margin-top:7px}.player-inner input{max-width:90px}}
+</style>
+</head>
+<body>
+<header><div class="logo">LB <span>MUSIC</span></div><nav><a href="#songs">Songs</a><a href="#premium">Premium</a><a href="#about">About</a></nav><button class="ghost" onclick="openModal()">Login / Sign up</button></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">YOUR MUSIC. YOUR WORLD.</div><h1>Feel every<br><em>beat.</em></h1><p>Discover original songs, lyrics and sounds created by LB MUSIC. A home for music made with imagination.</p><button onclick="document.querySelector('#songs').scrollIntoView({behavior:'smooth'})">Explore songs</button></div><div class="hero-art"><div class="disc"></div></div></section>
+<section class="section" id="songs"><div class="section-head"><div><div class="eyebrow">LISTEN NOW</div><h2>Featured songs</h2></div><span class="muted">Original music</span></div>
+<div class="cards">
+<article class="song"><div class="cover">♫</div><div><h3>Your first song</h3><small>LB MUSIC · Add your audio</small><div class="song-row"><span class="pill">FREE</span><button class="ghost" onclick="playSong('Your first song')">▶ Play</button></div></div></article>
+<article class="song"><div class="cover">♪</div><div><h3>Midnight Dreams</h3><small>LB MUSIC · Demo slot</small><div class="song-row"><span class="pill">FREE</span><button class="ghost" onclick="playSong('Midnight Dreams')">▶ Play</button></div></div></article>
+<article class="song"><div class="cover">♬</div><div><h3>Premium track</h3><small>LB MUSIC · Premium slot</small><div class="song-row"><span class="pill premium">PREMIUM</span><button onclick="premiumNotice()">Unlock</button></div></div></article>
+</div><p class="muted" style="font-size:12px;margin-top:14px">Demo layout: replace these sample cards with your own songs and audio files.</p>
+</section>
+<section class="section" id="premium"><div class="eyebrow">GO PREMIUM</div><h2 style="margin:7px 0 18px">More music. One membership.</h2><div class="pricing"><div class="pill premium" style="display:inline-block">YEARLY MEMBERSHIP</div><div class="price">₹5,000 <span>/ year</span></div><p class="muted">Access to your premium music collection, subject to the final membership setup.</p><button onclick="premiumNotice()">Get Premium</button></div></section>
+<section class="section" id="about"><div class="eyebrow">ABOUT</div><h2>Made by you. Heard by everyone.</h2><p class="muted">LB MUSIC is your independent music space. Upload your original lyrics and tracks here as the catalogue grows.</p></section>
+</main>
+<div class="player"><div class="player-inner"><button class="play" onclick="togglePlay()" id="playBtn">▶</button><div class="track"><strong id="trackName">LB MUSIC</strong><small id="trackStatus">Choose a song</small></div><input type="range" min="0" max="100" value="0" aria-label="Track progress"><span class="muted">♫</span></div></div>
+<footer><div class="wrap">© 2026 LB MUSIC · All rights reserved. Only upload music and artwork you own or have permission to use.</div></footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><h2>Welcome to LB MUSIC</h2><p class="muted">Account sign-in preview</p><label>Email</label><input type="email" placeholder="you@example.com"><label>Password</label><input type="password" placeholder="Password"><button style="width:100%" onclick="alert('This is a front-end preview. Connect a secure authentication service to enable real accounts.')">Continue</button><p class="muted" style="font-size:12px">Real accounts need a secure backend.</p></div></div>
+<script>
+function openModal(){document.getElementById('modal').classList.add('open')}function closeModal(){document.getElementById('modal').classList.remove('open')}
+function playSong(name){document.getElementById('trackName').textContent=name;document.getElementById('trackStatus').textContent='Audio file not added yet';document.getElementById('playBtn').textContent='▶'}
+function togglePlay(){alert('Add your audio file to enable playback.')}
+function premiumNotice(){alert('Premium checkout is not connected yet. Add a verified payment gateway before accepting payments.')}
+</script>
+</body></html>
